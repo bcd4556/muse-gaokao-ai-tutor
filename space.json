@@ -1,0 +1,8 @@
+{
+  "description": "高中错题查阅与AI视频讲解平台：按年级科目练习测试，理科文科分科交流社区，参考历年全国试卷。",
+  "entry": "client/dist/index.html",
+  "name": "高中错题AI讲解",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "gao-zhong-cuo-ti-aijiang-jie"
+}
