@@ -1,0 +1,44 @@
+# 高中错题AI讲解 — iOS 客户端（自签版）
+# 工程由 XcodeGen 生成：brew install xcodegen && xcodegen generate
+# 打包未签名 IPA 见 .github/workflows/build-clients.yml 与 clients/README.md
+name: GaokaoTutor
+options:
+  bundleIdPrefix: com.bcd4556
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  GaokaoTutor:
+    type: application
+    platform: iOS
+    sources:
+      - path: GaokaoTutor/GaokaoTutorApp.swift
+      - path: GaokaoTutor/ContentView.swift
+      - path: GaokaoTutor/Assets.xcassets
+    resources:
+      # CI 把 clients/www 复制到 GaokaoTutor/www 后再生成工程
+      - path: GaokaoTutor/www
+        type: folder
+    info:
+      path: GaokaoTutor/Info.plist
+      properties:
+        CFBundleDisplayName: 高中错题AI讲解
+        UILaunchStoryboardName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: 拍下题目照片，识别题干录入错题本
+        NSPhotoLibraryUsageDescription: 从相册选题目照片，识别题干录入错题本
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bcd4556.gaokaotutor
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

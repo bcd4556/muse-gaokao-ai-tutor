@@ -9,7 +9,28 @@
 import type { Actions } from "../../server/src/actions";
 import { createActionClient } from "@hatch/space-sdk/client";
 
-export const api = createActionClient<typeof Actions>();
+/** localStorage key for the standalone clients (PC / Android / iOS shells). */
+export const API_ENDPOINT_KEY = "gaokao.apiEndpoint";
+
+/**
+ * Inside Muse the default `./actions` endpoint is correct. The standalone
+ * clients bundle this same frontend without a Muse host, so they let the
+ * user point it at a deployed actions server from the 客户端 tab; when set,
+ * that address wins.
+ */
+function resolveEndpoint(): string | undefined {
+  try {
+    const saved = localStorage.getItem(API_ENDPOINT_KEY)?.trim();
+    if (saved) return saved;
+  } catch {
+    // localStorage unavailable (private mode etc.) — fall back to default.
+  }
+  return undefined;
+}
+
+export const api = createActionClient<typeof Actions>({
+  endpoint: resolveEndpoint(),
+});
 
 // Re-exported for convenience so client code can do
 //

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 马卡龙「香芋奶茶」：状态栏樱花粉、导航栏蜜桃奶油 -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FEC8D8</item>
+        <item name="android:navigationBarColor">#FFDFD3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#FFF5EF</item>
+    </style>
+</resources>

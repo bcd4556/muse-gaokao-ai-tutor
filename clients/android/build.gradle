@@ -1,0 +1,6 @@
+// 高中错题AI讲解 — 安卓客户端（WebView 壳，界面为 clients/www 内置前端）
+// 本地构建：把 ../www 复制到 app/src/main/assets/www 后 `gradle assembleDebug`
+// CI（.github/workflows/build-clients.yml）自动完成复制与打包。
+plugins {
+    id 'com.android.application' version '8.7.2' apply false
+}

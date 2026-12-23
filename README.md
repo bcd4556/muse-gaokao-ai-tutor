@@ -41,11 +41,22 @@
 - 错题、练习记录、社区帖子均持久化存储；社区不预置假帖子，空版块显示空状态。
 - 练习题为 AI 参考历年全国卷题型命制的新题，题面标注参考题型，不冒充真题原题。
 
-## 路线图（后续各端 APP）
+## 三端客户端（PC / 安卓 / iOS 自签版）
 
-1. **测试版（当前）**：Web 端核心流程验证——错题查阅、AI 讲解、练习测试、文理社区。
-2. **完善期**：账号体系与多端数据同步、错题复习提醒（间隔重复）、按考点统计薄弱项、真题题库接入（授权来源）、讲解生成真视频（分镜渲染 + 合成配音）。
-3. **各端 APP**：以同一套服务端 Actions 为 API，先出 PWA，再用跨端框架（如 React Native / Flutter）生成 iOS、Android 客户端，桌面端用 Electron/Tauri 打包；各端共用账号与错题数据。
+已生成三端客户端，同一套前端界面，GitHub Actions 自动打包并发布到
+[Releases · clients-latest](https://github.com/bcd4556/muse-gaokao-ai-tutor/releases/tag/clients-latest)：
+
+- **PC**：Windows 安装包 `gaokao-ai-tutor-windows.exe`、macOS `gaokao-ai-tutor-macos.dmg`（未签名，首次右键「打开」）、Linux `gaokao-ai-tutor-linux.AppImage`（Electron 壳）。
+- **安卓**：`gaokao-ai-tutor-android.apk`（测试签名，可直接安装；原生 WebView 壳）。
+- **iOS 自签版**：`gaokao-ai-tutor-ios-unsigned.ipa` 未签名，用 AltStore / Sideloadly 以自己的 Apple ID 自签（免费账号 7 天续签一次）。
+
+独立客户端首次使用在应用内「客户端」页填服务端 actions 地址；在 Muse 里打开无需设置。
+工程与打包说明见 [`clients/README.md`](clients/README.md)，工作流见 `.github/workflows/build-clients.yml`。
+
+## 路线图
+
+1. **测试版（当前）**：Web 端核心流程验证——错题查阅、AI 讲解、练习测试、文理社区；三端客户端壳已出包。
+2. **完善期**：账号体系与多端数据同步、独立服务端部署（供三端客户端直连）、错题复习提醒（间隔重复）、按考点统计薄弱项、真题题库接入（授权来源）、讲解生成真视频（分镜渲染 + 合成配音）。
 
 ## 运行
 

@@ -1,0 +1,35 @@
+# Muse Space 本地数据与构建产物
+app.db
+app.db-shm
+app.db-wal
+.space-build/
+.space-build-cloudflare/
+.space-build-cvm/
+.harness/
+audits/
+node_modules/
+client/dist/
+client/.tsbuildinfo.client
+icon.webp
+.xmds-icon
+
+# 三端客户端：壳内复制的 www 与打包产物不入库（clients/www 本身入库）
+clients/pc/www/
+clients/pc/build/
+clients/pc/dist/
+clients/pc/node_modules/
+clients/android/app/src/main/assets/www/
+clients/android/app/build/
+clients/android/build/
+clients/android/.gradle/
+clients/ios/GaokaoTutor/www/
+clients/ios/GaokaoTutor/Info.plist
+clients/ios/GaokaoTutor/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+clients/ios/GaokaoTutor.xcodeproj/
+clients/ios/build/
+clients/ios/Payload/
+*.apk
+*.ipa
+*.dmg
+*.exe
+*.AppImage

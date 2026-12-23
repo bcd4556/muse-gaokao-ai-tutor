@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim, fileToBase64 } from "@hatch/space-sdk/client";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
-import { api, type ApiResponse } from "./api";
+import { api, API_ENDPOINT_KEY, type ApiResponse } from "./api";
 
 const FIELDS = actionFields<typeof Actions>();
 
@@ -1164,13 +1164,143 @@ function BoardGrid({
   );
 }
 
+/* ---------------- 客户端下载与服务端设置 ---------------- */
+
+const RELEASE_BASE =
+  "https://github.com/bcd4556/muse-gaokao-ai-tutor/releases/download/clients-latest";
+const CLIENT_DOWNLOADS: { label: string; file: string; note: string }[] = [
+  { label: "PC · Windows", file: "gaokao-ai-tutor-windows.exe", note: "安装包，双击安装" },
+  { label: "PC · macOS", file: "gaokao-ai-tutor-macos.dmg", note: "未签名，首次打开右键「打开」" },
+  { label: "PC · Linux", file: "gaokao-ai-tutor-linux.AppImage", note: "免安装，chmod +x 后运行" },
+  { label: "安卓 APK", file: "gaokao-ai-tutor-android.apk", note: "测试签名，可直接安装" },
+  { label: "iOS 自签版 IPA", file: "gaokao-ai-tutor-ios-unsigned.ipa", note: "未签名，用 AltStore / Sideloadly 自签" },
+];
+
+function Clients() {
+  const [endpoint, setEndpoint] = useState(
+    () => localStorage.getItem(API_ENDPOINT_KEY) ?? "",
+  );
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+
+  const save = () => {
+    const value = endpoint.trim();
+    if (value && !/^https?:\/\/.+/.test(value)) {
+      setError("地址要以 http:// 或 https:// 开头，如 https://你的服务器/actions");
+      return;
+    }
+    setError("");
+    if (value) localStorage.setItem(API_ENDPOINT_KEY, value);
+    else localStorage.removeItem(API_ENDPOINT_KEY);
+    setSaved(true);
+    window.setTimeout(() => window.location.reload(), 600);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h2 className="font-serif-cn dopa-title text-[28px] font-bold leading-tight">客户端</h2>
+        <p className="mt-0.5 text-sm text-[var(--dim)]">
+          PC、安卓、iOS 三端与这里同一套界面，安装包由 GitHub Actions 自动打包。
+        </p>
+      </div>
+
+      <ul className="space-y-2.5">
+        {CLIENT_DOWNLOADS.map((d, i) => (
+          <li
+            key={d.file}
+            className="flex items-center gap-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4"
+          >
+            <span
+              aria-hidden
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg"
+              style={{ background: `linear-gradient(135deg, ${candyOf(i)}, ${candyOf(i + 2)})` }}
+            >
+              {d.file.endsWith(".apk") ? "🤖" : d.file.endsWith(".ipa") ? "🍎" : "💻"}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium text-[var(--text)]">{d.label}</span>
+              <span className="block text-sm text-[var(--dim)]">{d.note}</span>
+            </span>
+            <a
+              className={primaryBtn}
+              href={`${RELEASE_BASE}/${d.file}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`下载${d.label}客户端`}
+            >
+              下载
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-[var(--dim)]">
+        全部版本与更新日志在{" "}
+        <a
+          className="text-[var(--accent)] underline"
+          href="https://github.com/bcd4556/muse-gaokao-ai-tutor/releases/tag/clients-latest"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub Releases
+        </a>
+        。
+      </p>
+
+      <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <h3 className="font-medium text-[var(--text)]">iOS 自签安装（AltStore / Sideloadly）</h3>
+        <ol className="mt-2 list-decimal space-y-1.5 pl-5 leading-relaxed text-[var(--text)]">
+          <li>下载上面的「iOS 自签版 IPA」（未签名，不能直接装）。</li>
+          <li>电脑装 AltServer（AltStore）或 Sideloadly，手机与电脑同一 Wi-Fi 并用数据线连接一次。</li>
+          <li>用自己的 Apple ID 签名安装 IPA；免费账号签的 App 7 天过期，到期在 AltStore 里一键续签。</li>
+          <li>首次打开若提示未受信任：设置 → 通用 → VPN 与设备管理 → 信任你的 Apple ID。</li>
+        </ol>
+      </div>
+
+      <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+        <h3 className="font-medium text-[var(--text)]">服务端地址</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">
+          在 Muse 里打开时不用填，错题、练习、社区与 AI 讲解走 Muse 的服务端。独立客户端（PC /
+          安卓 / iOS）没有 Muse 宿主，需要填一个已部署的服务端 actions
+          地址，客户端的全部数据与 AI 功能都连它。
+        </p>
+        <label className="mt-3 block">
+          <span className="text-sm text-[var(--dim)]">actions 地址（留空 = 默认）</span>
+          <input
+            aria-label="服务端actions地址"
+            className={inputCls}
+            value={endpoint}
+            placeholder="https://你的服务器/actions"
+            onChange={(e) => {
+              setEndpoint(e.target.value);
+              setSaved(false);
+            }}
+          />
+        </label>
+        {error && (
+          <p className="mt-2 text-sm text-[var(--red)]" role="alert">{error}</p>
+        )}
+        <button
+          type="button"
+          className={`${primaryBtn} mt-3`}
+          aria-label="保存服务端地址"
+          onClick={save}
+        >
+          {saved ? "已保存，正在重新加载…" : "保存并重新加载"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- 主框架 ---------------- */
 
-type Tab = "wrong" | "practice" | "community";
+type Tab = "wrong" | "practice" | "community" | "clients";
 const TABS: { id: Tab; label: string; icon: string; color: string }[] = [
   { id: "wrong", label: "错题本", icon: "📓", color: "#c26ba3" },
   { id: "practice", label: "练习测试", icon: "📝", color: "#8a6fa8" },
   { id: "community", label: "交流社区", icon: "💬", color: "#b07cc0" },
+  { id: "clients", label: "客户端", icon: "📱", color: "#a86f9e" },
 ];
 
 export function App() {
@@ -1182,6 +1312,7 @@ export function App() {
         {tab === "wrong" && <WrongBook />}
         {tab === "practice" && <Practice />}
         {tab === "community" && <Community />}
+        {tab === "clients" && <Clients />}
       </main>
       <nav
         aria-label="主导航"
