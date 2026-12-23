@@ -18,26 +18,27 @@
   --text-3xl--line-height: 36px;
 }
 
-/* 多巴胺糖果配色：电光蓝 / 柠檬黄 / 蜜桃粉 / 薄荷绿 / 葡萄紫撞色 */
+/* 马卡龙 C「香芋奶茶」：#E0BBE4 香芋浅紫 / #FFDFD3 蜜桃奶油 / #D291BC 玫瑰粉紫
+   / #FEC8D8 樱花粉 / #957DAD 香芋紫；文字用同色系深芋紫保可读 */
 :root {
   color-scheme: light dark;
-  --bg: #fff6ec;
-  --surface: #ffffff;
-  --text: #221c4e;
-  --dim: #5d5885;
-  --border: #f3ddf2;
-  --accent: #2b5cff;
+  --bg: #fff5ef;
+  --surface: #fffcf9;
+  --text: #46315e;
+  --dim: #7a6a8f;
+  --border: #f0d7e8;
+  --accent: #8a6fa8;
   --on-accent: #ffffff;
-  --red: #e91e63;
-  --chalk: #ffe600;
-  --board: #2a1a6e;
+  --red: #c24b7e;
+  --chalk: #fec8d8;
+  --board: #4a3560;
   --radius: 18px;
-  --chip-bg: #fff3b0;
-  --chip-text: #7a5c00;
-  --ok-bg: #d3f9e5;
-  --ok-text: #087f5b;
-  --bad-bg: #ffe3ec;
-  --pick-bg: #e3ebff;
+  --chip-bg: #ffdfd3;
+  --chip-text: #8a5a44;
+  --ok-bg: #e9dcf5;
+  --ok-text: #6b4f8a;
+  --bad-bg: #fbdce8;
+  --pick-bg: #f1e4f8;
   --space-surface: var(--surface);
   --space-surface-alt: var(--surface);
   --space-muted: var(--dim);
@@ -47,21 +48,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #16102e;
-    --surface: #241b4d;
-    --text: #f6f3ff;
-    --dim: #bdb6e8;
-    --border: #44357f;
-    --accent: #7aa2ff;
-    --on-accent: #ffffff;
-    --red: #ff7aa8;
-    --board: #1d1150;
-    --chip-bg: #4d3d00;
-    --chip-text: #ffe873;
-    --ok-bg: #0b3d2c;
-    --ok-text: #5eeab8;
-    --bad-bg: #4d1030;
-    --pick-bg: #26356e;
+    --bg: #241a33;
+    --surface: #322447;
+    --text: #f7eef5;
+    --dim: #cbb8d9;
+    --border: #4e3a66;
+    --accent: #d8b4e2;
+    --on-accent: #46315e;
+    --red: #f2a0c0;
+    --board: #2e1f45;
+    --chip-bg: #553a4a;
+    --chip-text: #ffdfd3;
+    --ok-bg: #3d2c5c;
+    --ok-text: #e0bbe4;
+    --bad-bg: #55304a;
+    --pick-bg: #40305e;
   }
 }
 
@@ -69,20 +70,20 @@ body {
   font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background-color: var(--bg);
   background-image:
-    radial-gradient(560px 380px at -10% -5%, rgba(255, 107, 157, 0.38), transparent 65%),
-    radial-gradient(520px 360px at 110% 0%, rgba(255, 214, 10, 0.42), transparent 65%),
-    radial-gradient(600px 420px at 50% 115%, rgba(46, 230, 168, 0.34), transparent 65%),
-    radial-gradient(480px 340px at 105% 70%, rgba(139, 92, 246, 0.30), transparent 65%);
+    radial-gradient(560px 380px at -10% -5%, rgba(254, 200, 216, 0.75), transparent 65%),
+    radial-gradient(520px 360px at 110% 0%, rgba(255, 223, 211, 0.85), transparent 65%),
+    radial-gradient(600px 420px at 50% 115%, rgba(224, 187, 228, 0.70), transparent 65%),
+    radial-gradient(480px 340px at 105% 70%, rgba(210, 145, 188, 0.45), transparent 65%);
   background-attachment: fixed;
 }
 
 @media (prefers-color-scheme: dark) {
   body {
     background-image:
-      radial-gradient(560px 380px at -10% -5%, rgba(255, 60, 140, 0.30), transparent 65%),
-      radial-gradient(520px 360px at 110% 0%, rgba(255, 180, 0, 0.22), transparent 65%),
-      radial-gradient(600px 420px at 50% 115%, rgba(0, 200, 170, 0.26), transparent 65%),
-      radial-gradient(520px 380px at 105% 70%, rgba(124, 58, 237, 0.40), transparent 65%);
+      radial-gradient(560px 380px at -10% -5%, rgba(210, 145, 188, 0.28), transparent 65%),
+      radial-gradient(520px 360px at 110% 0%, rgba(255, 223, 211, 0.16), transparent 65%),
+      radial-gradient(600px 420px at 50% 115%, rgba(149, 125, 173, 0.34), transparent 65%),
+      radial-gradient(520px 380px at 105% 70%, rgba(224, 187, 228, 0.20), transparent 65%);
   }
 }
 
@@ -90,46 +91,46 @@ body {
   font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
-/* 主按钮：电光蓝→葡萄紫→蜜桃粉渐变 */
+/* 主按钮：香芋紫→玫瑰粉紫→樱花粉柔和渐变，深芋紫字 */
 .dopa-primary {
-  background: linear-gradient(100deg, #2b5cff 0%, #8b5cf6 52%, #ff5c8a 100%);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.38);
+  background: linear-gradient(100deg, #c9a8d8 0%, #d291bc 52%, #fec8d8 100%);
+  color: #46315e;
+  box-shadow: 0 6px 18px rgba(210, 145, 188, 0.45);
 }
 .dopa-primary:disabled {
   box-shadow: none;
 }
 
-/* 选中标签：蜜桃橙→粉→紫渐变 */
+/* 选中标签：蜜桃奶油→樱花粉→香芋浅紫 */
 .dopa-chip-active {
-  background: linear-gradient(100deg, #ff8a00 0%, #ff5c8a 55%, #8b5cf6 100%);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(255, 92, 138, 0.38);
+  background: linear-gradient(100deg, #ffdfd3 0%, #fec8d8 55%, #e0bbe4 100%);
+  color: #46315e;
+  box-shadow: 0 4px 12px rgba(254, 200, 216, 0.65);
 }
 
-/* 讲解黑板 / 得分横幅：深葡萄紫渐变底，柠檬黄粉笔字保可读 */
+/* 讲解黑板 / 得分横幅：深芋紫渐变底，樱花粉粉笔字保可读 */
 .dopa-board {
-  background: linear-gradient(135deg, #1d1150 0%, #4c1d95 48%, #1d4ed8 100%);
-  color: #fff;
+  background: linear-gradient(135deg, #3a2752 0%, #6b4f8a 55%, #957dad 100%);
+  color: #fff7fb;
 }
 
 .dopa-progress {
-  background: linear-gradient(90deg, #00c896 0%, #2b5cff 45%, #ff5c8a 100%);
+  background: linear-gradient(90deg, #957dad 0%, #d291bc 55%, #fec8d8 100%);
 }
 
 .dopa-title {
-  background: linear-gradient(92deg, #2b5cff 0%, #8b5cf6 45%, #ff5c8a 80%, #ff8a00 100%);
+  background: linear-gradient(92deg, #8a6fa8 0%, #d291bc 55%, #e8a2c0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* 底部导航顶部彩虹条 */
+/* 底部导航顶部马卡龙五色条 */
 .dopa-nav {
   border-top: 3px solid transparent;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(90deg, #ff5c8a, #ffb800, #00c896, #2b5cff, #8b5cf6) border-box;
+    linear-gradient(90deg, #fec8d8, #ffdfd3, #e0bbe4, #d291bc, #957dad) border-box;
 }
 
 @layer base {

@@ -44,7 +44,7 @@ function comboSubjects(combo: string): (typeof SUBJECTS)[number][] {
   return ["语文", "数学", "英语", ...picked];
 }
 
-const CANDY = ["#2b5cff", "#ff5c8a", "#8b5cf6", "#00a87e", "#ff8a00", "#00a8cc", "#e91e63", "#6d28d9", "#009688"];
+const CANDY = ["#e0bbe4", "#fec8d8", "#d291bc", "#ffdfd3", "#957dad"];
 const candyOf = (i: number) => CANDY[Math.abs(i) % CANDY.length];
 
 function fmtDate(iso: string) {
@@ -247,7 +247,7 @@ function ExplainPlayer({ explanation }: { explanation: Explanation }) {
             <span
               key={i}
               className={`h-2 w-2 rounded-full ${
-                i === scene ? "bg-[#ff5c8a]" : "bg-[var(--border)]"
+                i === scene ? "bg-[#d291bc]" : "bg-[var(--border)]"
               }`}
             />
           ))}
@@ -569,7 +569,7 @@ function WrongBook() {
           >
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span
-                className="rounded-full px-2.5 py-0.5 font-semibold text-white"
+                className="rounded-full px-2.5 py-0.5 font-semibold text-[#46315e]"
                 style={{ background: candyOf(SUBJECTS.indexOf(w.subject as (typeof SUBJECTS)[number])) }}
               >
                 {w.grade} · {w.subject}
@@ -783,7 +783,7 @@ function Practice() {
                         }
                         className={`block w-full rounded-2xl border-2 px-3.5 py-2.5 text-left leading-relaxed ${
                           isAnswer
-                            ? "border-[#00a87e] bg-[var(--ok-bg)] font-semibold text-[var(--ok-text)]"
+                            ? "border-[#957dad] bg-[var(--ok-bg)] font-semibold text-[var(--ok-text)]"
                             : isWrongPick
                               ? "border-[var(--red)] bg-[var(--bad-bg)] font-medium text-[var(--red)]"
                               : picked
@@ -1149,13 +1149,13 @@ function BoardGrid({
           type="button"
           aria-label={`进入版块${b.label}`}
           onClick={() => onPick(b.id)}
-          className="rounded-[var(--radius)] px-2 py-4 text-center text-white shadow-md"
+          className="rounded-[var(--radius)] px-2 py-4 text-center text-[#46315e] shadow-md"
           style={{
-            background: `linear-gradient(135deg, ${candyOf(i)}, ${candyOf(i + 3)})`,
+            background: `linear-gradient(135deg, ${candyOf(i)}, ${candyOf(i + 2)})`,
           }}
         >
           <span className="font-serif-cn block text-lg font-bold">{b.label}</span>
-          <span className="mt-0.5 block text-xs text-white/85">
+          <span className="mt-0.5 block text-xs text-[#46315e]/70">
             {countOf(b.id) > 0 ? `${countOf(b.id)} 帖` : "暂无帖子"}
           </span>
         </button>
@@ -1168,9 +1168,9 @@ function BoardGrid({
 
 type Tab = "wrong" | "practice" | "community";
 const TABS: { id: Tab; label: string; icon: string; color: string }[] = [
-  { id: "wrong", label: "错题本", icon: "📓", color: "#ff5c8a" },
-  { id: "practice", label: "练习测试", icon: "📝", color: "#2b5cff" },
-  { id: "community", label: "交流社区", icon: "💬", color: "#8b5cf6" },
+  { id: "wrong", label: "错题本", icon: "📓", color: "#c26ba3" },
+  { id: "practice", label: "练习测试", icon: "📝", color: "#8a6fa8" },
+  { id: "community", label: "交流社区", icon: "💬", color: "#b07cc0" },
 ];
 
 export function App() {
