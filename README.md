@@ -61,3 +61,7 @@
 ## 运行
 
 本项目为 Muse Web Artifact（TypeScript Space），在 Muse 中打开即可使用；独立部署时需提供等价的服务端 Actions 运行时与模型推理接口。
+
+---
+
+由 Muse 协助开发
