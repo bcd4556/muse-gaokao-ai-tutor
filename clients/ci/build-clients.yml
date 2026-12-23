@@ -52,7 +52,7 @@ jobs:
 
   ios:
     name: iOS unsigned IPA (self-sign)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -99,7 +99,7 @@ jobs:
           - os: windows-latest
             script: dist:win
             artifact: gaokao-ai-tutor-windows.exe
-          - os: macos-14
+          - os: macos-latest
             script: dist:mac
             artifact: gaokao-ai-tutor-macos.dmg
           - os: ubuntu-latest
