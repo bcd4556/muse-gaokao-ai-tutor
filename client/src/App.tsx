@@ -44,6 +44,9 @@ function comboSubjects(combo: string): (typeof SUBJECTS)[number][] {
   return ["语文", "数学", "英语", ...picked];
 }
 
+const CANDY = ["#2b5cff", "#ff5c8a", "#8b5cf6", "#00a87e", "#ff8a00", "#00a8cc", "#e91e63", "#6d28d9", "#009688"];
+const candyOf = (i: number) => CANDY[Math.abs(i) % CANDY.length];
+
 function fmtDate(iso: string) {
   const d = new Date(iso);
   return `${d.getMonth() + 1}月${d.getDate()}日`;
@@ -71,7 +74,7 @@ function Generating({ label, expectedSecs }: { label: string; expectedSecs: numb
       </p>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--border)]">
         <div
-          className="h-full rounded-full bg-[var(--accent)] transition-all duration-1000"
+          className="dopa-progress h-full rounded-full transition-all duration-1000"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -96,7 +99,7 @@ function Chip({
       onClick={onClick}
       className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors ${
         active
-          ? "bg-[var(--accent)] font-medium text-[var(--on-accent)]"
+          ? "dopa-chip-active font-semibold"
           : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
       }`}
     >
@@ -106,11 +109,11 @@ function Chip({
 }
 
 const inputCls =
-  "w-full rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-base text-[var(--text)] outline-none focus:border-[var(--accent)]";
+  "w-full rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-base text-[var(--text)] outline-none focus:border-[var(--accent)]";
 const primaryBtn =
-  "whitespace-nowrap rounded-[10px] bg-[var(--accent)] px-5 py-2.5 font-medium text-[var(--on-accent)] disabled:opacity-50";
+  "dopa-primary whitespace-nowrap rounded-full px-5 py-2.5 font-semibold disabled:opacity-50";
 const ghostBtn =
-  "whitespace-nowrap rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--text)] disabled:opacity-50";
+  "whitespace-nowrap rounded-full border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] disabled:opacity-50";
 
 /* ---------------- AI 讲解播放器（黑板分镜 + 语音旁白） ---------------- */
 
@@ -173,7 +176,7 @@ function ExplainPlayer({ explanation }: { explanation: Explanation }) {
   if (!current) return null;
   return (
     <div className="overflow-hidden rounded-[var(--radius)] shadow-md">
-      <div className="bg-[var(--board)] px-5 pb-5 pt-4 text-white">
+      <div className="dopa-board px-5 pb-5 pt-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs tracking-wide text-white/70">
             AI 讲解 · 第 {scene + 1} / {scenes.length} 镜
@@ -244,7 +247,7 @@ function ExplainPlayer({ explanation }: { explanation: Explanation }) {
             <span
               key={i}
               className={`h-2 w-2 rounded-full ${
-                i === scene ? "bg-[var(--accent)]" : "bg-[var(--border)]"
+                i === scene ? "bg-[#ff5c8a]" : "bg-[var(--border)]"
               }`}
             />
           ))}
@@ -294,7 +297,7 @@ function ExplanationView({ wrongId }: { wrongId: number }) {
           {ex.knowledgePoints.map((k) => (
             <span
               key={k}
-              className="rounded-full bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--accent)]"
+              className="rounded-full bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-medium text-[var(--chip-text)]"
             >
               {k}
             </span>
@@ -418,7 +421,7 @@ function WrongBook() {
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-serif-cn text-2xl font-semibold text-[var(--text)]">错题本</h2>
+          <h2 className="font-serif-cn dopa-title text-[28px] font-bold leading-tight">错题本</h2>
           <p className="mt-0.5 text-sm text-[var(--dim)]">
             {items.length > 0
               ? `共 ${items.length} 道 · 已掌握 ${masteredCount} 道`
@@ -565,18 +568,21 @@ function WrongBook() {
             className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4"
           >
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 font-medium text-[var(--on-accent)]">
+              <span
+                className="rounded-full px-2.5 py-0.5 font-semibold text-white"
+                style={{ background: candyOf(SUBJECTS.indexOf(w.subject as (typeof SUBJECTS)[number])) }}
+              >
                 {w.grade} · {w.subject}
               </span>
               {w.knowledgePoint && (
-                <span className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[var(--accent)]">
+                <span className="rounded-full bg-[var(--chip-bg)] px-2 py-0.5 font-medium text-[var(--chip-text)]">
                   {w.knowledgePoint}
                 </span>
               )}
               <span className="text-[var(--dim)]">
                 {w.source === "practice" ? "练习错题" : "手动录入"} · {fmtDate(w.createdAt)}
               </span>
-              {w.mastered && <span className="font-medium text-[var(--accent)]">✓ 已掌握</span>}
+              {w.mastered && <span className="font-semibold text-[var(--ok-text)]">✓ 已掌握</span>}
             </div>
             <p className="mt-2 whitespace-pre-wrap leading-relaxed text-[var(--text)]">{w.question}</p>
             {w.myAnswer && (
@@ -671,7 +677,7 @@ function Practice() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="font-serif-cn text-2xl font-semibold text-[var(--text)]">练习测试</h2>
+        <h2 className="font-serif-cn dopa-title text-[28px] font-bold leading-tight">练习测试</h2>
         <p className="mt-0.5 text-sm text-[var(--dim)]">
           参考历年全国卷题型与考点，按你的年级科目实时出题；错题自动进错题本。
         </p>
@@ -732,7 +738,7 @@ function Practice() {
       {questions.length > 0 && !generate.isPending && (
         <div className="space-y-3">
           {result && (
-            <div className="rounded-[var(--radius)] bg-[var(--board)] p-5 text-center text-white">
+            <div className="dopa-board rounded-[var(--radius)] p-5 text-center">
               <p className="font-serif-cn text-3xl font-semibold">
                 {result.score} / {result.total}
               </p>
@@ -752,7 +758,7 @@ function Practice() {
               >
                 <div className="flex flex-wrap gap-1.5 text-xs text-[var(--dim)]">
                   <span className="font-medium text-[var(--text)]">第 {qi + 1} 题</span>
-                  <span className="rounded-full bg-[var(--bg)] px-2 py-0.5 text-[var(--accent)]">
+                  <span className="rounded-full bg-[var(--chip-bg)] px-2 py-0.5 font-medium text-[var(--chip-text)]">
                     {q.knowledgePoint}
                   </span>
                   <span>{q.reference}</span>
@@ -775,13 +781,13 @@ function Practice() {
                         onClick={() =>
                           setAnswers((prev) => prev.map((a, i) => (i === qi ? oi : a)))
                         }
-                        className={`block w-full rounded-[10px] border px-3.5 py-2.5 text-left leading-relaxed ${
+                        className={`block w-full rounded-2xl border-2 px-3.5 py-2.5 text-left leading-relaxed ${
                           isAnswer
-                            ? "border-[var(--accent)] bg-[var(--bg)] font-medium text-[var(--accent)]"
+                            ? "border-[#00a87e] bg-[var(--ok-bg)] font-semibold text-[var(--ok-text)]"
                             : isWrongPick
-                              ? "border-[var(--red)] text-[var(--red)]"
+                              ? "border-[var(--red)] bg-[var(--bad-bg)] font-medium text-[var(--red)]"
                               : picked
-                                ? "border-[var(--accent)] bg-[var(--bg)] text-[var(--text)]"
+                                ? "border-[var(--accent)] bg-[var(--pick-bg)] font-medium text-[var(--text)]"
                                 : "border-[var(--border)] text-[var(--text)]"
                         }`}
                       >
@@ -1019,7 +1025,7 @@ function Community() {
         >
           ← 全部版块
         </button>
-        <h3 className="font-serif-cn text-2xl font-semibold text-[var(--text)]">{boardLabel(board)}</h3>
+        <h3 className="font-serif-cn dopa-title text-[28px] font-bold leading-tight">{boardLabel(board)}</h3>
         <form
           className="space-y-2.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4"
           onSubmit={(e) => {
@@ -1093,7 +1099,7 @@ function Community() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="font-serif-cn text-2xl font-semibold text-[var(--text)]">交流社区</h2>
+        <h2 className="font-serif-cn dopa-title text-[28px] font-bold leading-tight">交流社区</h2>
         <p className="mt-0.5 text-sm text-[var(--dim)]">
           按文理与选科组合分版块，和同组合的同学一起讨论错题与方法。
         </p>
@@ -1137,18 +1143,19 @@ function BoardGrid({
 }) {
   return (
     <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-      {boards.map((b) => (
+      {boards.map((b, i) => (
         <button
           key={b.id}
           type="button"
           aria-label={`进入版块${b.label}`}
           onClick={() => onPick(b.id)}
-          className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-2 py-4 text-center"
+          className="rounded-[var(--radius)] px-2 py-4 text-center text-white shadow-md"
+          style={{
+            background: `linear-gradient(135deg, ${candyOf(i)}, ${candyOf(i + 3)})`,
+          }}
         >
-          <span className="font-serif-cn block text-lg font-semibold text-[var(--text)]">
-            {b.label}
-          </span>
-          <span className="mt-0.5 block text-xs text-[var(--dim)]">
+          <span className="font-serif-cn block text-lg font-bold">{b.label}</span>
+          <span className="mt-0.5 block text-xs text-white/85">
             {countOf(b.id) > 0 ? `${countOf(b.id)} 帖` : "暂无帖子"}
           </span>
         </button>
@@ -1160,10 +1167,10 @@ function BoardGrid({
 /* ---------------- 主框架 ---------------- */
 
 type Tab = "wrong" | "practice" | "community";
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "wrong", label: "错题本", icon: "📓" },
-  { id: "practice", label: "练习测试", icon: "📝" },
-  { id: "community", label: "交流社区", icon: "💬" },
+const TABS: { id: Tab; label: string; icon: string; color: string }[] = [
+  { id: "wrong", label: "错题本", icon: "📓", color: "#ff5c8a" },
+  { id: "practice", label: "练习测试", icon: "📝", color: "#2b5cff" },
+  { id: "community", label: "交流社区", icon: "💬", color: "#8b5cf6" },
 ];
 
 export function App() {
@@ -1178,7 +1185,7 @@ export function App() {
       </main>
       <nav
         aria-label="主导航"
-        className="pb-safe fixed inset-x-0 bottom-0 border-t border-[var(--border)] bg-[var(--surface)]"
+        className="dopa-nav pb-safe fixed inset-x-0 bottom-0"
       >
         <div className="mx-auto flex max-w-3xl">
           {TABS.map((t) => (
@@ -1189,12 +1196,16 @@ export function App() {
               aria-current={tab === t.id ? "page" : undefined}
               onClick={() => setTab(t.id)}
               className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-sm ${
-                tab === t.id
-                  ? "font-semibold text-[var(--accent)]"
-                  : "text-[var(--dim)]"
+                tab === t.id ? "font-bold" : "text-[var(--dim)]"
               }`}
+              style={tab === t.id ? { color: t.color } : undefined}
             >
-              <span className="text-xl" aria-hidden>{t.icon}</span>
+              <span
+                className={`text-xl ${tab === t.id ? "scale-125" : ""} transition-transform`}
+                aria-hidden
+              >
+                {t.icon}
+              </span>
               {t.label}
             </button>
           ))}
